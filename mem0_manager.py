@@ -1,6 +1,14 @@
 # mem0_manager.py
+import os
 from mem0 import MemoryClient as Memory
 from typing import List, Dict, Any
+
+# Load variables from a local .env file if python-dotenv is installed
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 import logging
 
@@ -13,7 +21,7 @@ class MemoryManager:
     def __init__(self):
         """Initialize mem0 memory client with actual API"""
         # Get API key from environment variable
-        api_key = "m0-uEWorjOakaOeEuvYORRsexjlDHkDZeLI9umvmRjL"
+        api_key = os.getenv("MEM0_API_KEY")
         if not api_key:
             raise ValueError("MEM0_API_KEY environment variable is required")
         
