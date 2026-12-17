@@ -10,3 +10,7 @@ llm_manager.py
 
 # Virtual environments
 .venv
+
+# Local secrets
+.env
+token.json
